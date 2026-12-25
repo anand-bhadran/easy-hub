@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Easy Hub analytics</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <h1>Easy <b>Hub</b></h1>
+      <p id="updated">Updated daily</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#overview" data-tab="overview"><span>Overview</span></a>
+      <a href="#nav" data-tab="nav"><img src="logos/easy-nav-logo.svg" alt=""><span>Easy Nav</span></a>
+      <a href="#console" data-tab="console"><img src="logos/anand-console-logo.png" alt=""><span>Anand Console</span></a>
+      <a href="#feed" data-tab="feed"><img src="logos/easy-feed-logo.svg" alt=""><span>Easy Feed</span></a>
+      <a href="#space" data-tab="space"><img src="logos/easy-space-logo.png" alt=""><span>Easy Space</span></a>
+      <a href="#web" data-tab="web"><img src="logos/easy-nav-logo.svg" alt=""><span>Websites</span></a>
+      <a href="#github" data-tab="github"><img src="logos/github-logo.svg" alt=""><span>GitHub</span></a>
+    </nav>
+  </header>
+  <p id="status" role="status">Loading…</p>
+
+  <main id="main" hidden>
+    <section data-panel="overview"><div class="cards" id="overview"></div></section>
+
+    <section id="p-nav" data-panel="nav" hidden>
+      <header><h2><img src="logos/easy-nav-logo.svg" alt="">Easy Nav</h2><label>State <select id="state"></select></label></header>
+      <div class="tiles" id="nav-tiles"></div>
+      <div class="grid">
+        <article><h3>Top states by places</h3><div id="states"></div></article>
+        <article><h3>Top cities by places</h3><div id="cities"></div></article>
+        <article><h3>Current and upcoming events by type</h3><div id="events"></div></article>
+      </div>
+    </section>
+
+    <section id="p-console" data-panel="console" hidden>
+      <header><h2><img src="logos/anand-console-logo.png" alt="">Anand Console</h2></header>
+      <div class="tiles" id="yt-tiles"></div>
+      <div class="grid">
+        <article><h3>Views by day, last 90 days</h3><div id="yt-days"></div></article>
+        <article><h3>Top videos, last 90 days</h3><div id="yt-videos"></div></article>
+      </div>
+    </section>
+
+    <section id="p-feed" data-panel="feed" hidden>
+      <header><h2><img src="logos/easy-feed-logo.svg" alt="">Easy Feed</h2></header>
+      <div class="tiles" id="feed-tiles"></div>
+      <div class="grid">
+        <article><h3>Media faded by month</h3><div id="faded"></div></article>
+        <article><h3>Ads hidden by month</h3><div id="ads"></div></article>
+        <article><h3>Installs by browser</h3><div id="browsers"></div></article>
+      </div>
+    </section>
+
+    <section id="p-space" data-panel="space" hidden>
+      <header><h2><img src="logos/easy-space-logo.png" alt="">Easy Space</h2></header>
+      <div class="tiles" id="space-tiles"></div>
+      <div class="grid"><article><h3>People by day</h3><div id="people"></div></article></div>
+    </section>
+
+    <section id="p-web" data-panel="web" hidden>
+      <header><h2><img src="logos/easy-nav-logo.svg" alt="">Websites</h2><span>Home pages, last 90 days</span></header>
+      <div class="tiles" id="web-tiles"></div>
+      <div class="grid">
+        <article><h3>Visits by site</h3><div id="web-sites"></div></article>
+        <article><h3>Views by day</h3><div id="web-days"></div></article>
+        <article><h3>Where visitors came from</h3><div id="web-sources"></div></article>
+        <article><h3>Screen size</h3><div id="web-screens"></div></article>
+      </div>
+    </section>
+
+    <section id="p-github" data-panel="github" hidden>
+      <header><h2><img src="logos/github-logo.svg" alt="">GitHub</h2><a href="https://github.com/anand-bhadran">github.com/anand-bhadran</a></header>
+      <article class="wide"><h3>Contributions, last year</h3><div id="contributions"></div></article>
+      <div class="grid">
+        <article><h3>Public repositories</h3><div id="repos"></div></article>
+        <article><h3>Repository views by day</h3><div id="views"></div></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

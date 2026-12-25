@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Easy Hub analytics</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -15,9 +15,9 @@
     <nav aria-label="Sections">
       <a href="#overview" data-tab="overview"><span>Overview</span></a>
       <a href="#nav" data-tab="nav"><img src="logos/easy-nav-logo.svg" alt=""><span>Easy Nav</span></a>
-      <a href="#console" data-tab="console"><img src="logos/anand-console-logo.png" alt=""><span>Anand Console</span></a>
       <a href="#feed" data-tab="feed"><img src="logos/easy-feed-logo.svg" alt=""><span>Easy Feed</span></a>
       <a href="#space" data-tab="space"><img src="logos/easy-space-logo.png" alt=""><span>Easy Space</span></a>
+      <a href="#console" data-tab="console"><img src="logos/anand-console-logo.png" alt=""><span>Anand Console</span></a>
       <a href="#web" data-tab="web"><img src="logos/easy-nav-logo.svg" alt=""><span>Websites</span></a>
       <a href="#github" data-tab="github"><img src="logos/github-logo.svg" alt=""><span>GitHub</span></a>
     </nav>
@@ -28,7 +28,8 @@
     <section data-panel="overview"><div class="cards" id="overview"></div></section>
 
     <section id="p-nav" data-panel="nav" hidden>
-      <header><h2><img src="logos/easy-nav-logo.svg" alt="">Easy Nav</h2><label>State <select id="state"></select></label></header>
+      <header><h2><img src="logos/easy-nav-logo.svg" alt="">Easy Nav</h2>
+        <a class="site-link" href="https://easynavapp.com" target="_blank" rel="noopener" aria-label="Open easynavapp.com" title="Open easynavapp.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><label>State <select id="state"></select></label></header>
       <div class="tiles" id="nav-tiles"></div>
       <div class="grid">
         <article><h3>Top states by places</h3><div id="states"></div></article>
@@ -38,7 +39,8 @@
     </section>
 
     <section id="p-console" data-panel="console" hidden>
-      <header><h2><img src="logos/anand-console-logo.png" alt="">Anand Console</h2></header>
+      <header><h2><img src="logos/anand-console-logo.png" alt="">Anand Console</h2>
+        <a class="site-link" href="https://www.youtube.com/channel/UCf6V6xt5EwBBg4SXCkofkJw" target="_blank" rel="noopener" aria-label="Open the YouTube channel" title="Open the YouTube channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></header>
       <div class="tiles" id="yt-tiles"></div>
       <div class="grid">
         <article><h3>Views by day, last 90 days</h3><div id="yt-days"></div></article>
@@ -47,7 +49,8 @@
     </section>
 
     <section id="p-feed" data-panel="feed" hidden>
-      <header><h2><img src="logos/easy-feed-logo.svg" alt="">Easy Feed</h2></header>
+      <header><h2><img src="logos/easy-feed-logo.svg" alt="">Easy Feed</h2>
+        <a class="site-link" href="https://feed.easynavapp.com" target="_blank" rel="noopener" aria-label="Open feed.easynavapp.com" title="Open feed.easynavapp.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></header>
       <div class="tiles" id="feed-tiles"></div>
       <div class="grid">
         <article><h3>Media faded by month</h3><div id="faded"></div></article>
@@ -57,7 +60,8 @@
     </section>
 
     <section id="p-space" data-panel="space" hidden>
-      <header><h2><img src="logos/easy-space-logo.png" alt="">Easy Space</h2></header>
+      <header><h2><img src="logos/easy-space-logo.png" alt="">Easy Space</h2>
+        <a class="site-link" href="https://space.easynavapp.com" target="_blank" rel="noopener" aria-label="Open space.easynavapp.com" title="Open space.easynavapp.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></header>
       <div class="tiles" id="space-tiles"></div>
       <div class="grid"><article><h3>People by day</h3><div id="people"></div></article></div>
     </section>
@@ -84,6 +88,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

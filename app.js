@@ -228,11 +228,11 @@ function overview(d) {
   const cards = [
     ['nav', 'Easy Nav', [['Places', sum(d.easyNav.places, 3)], ['States', new Set(d.easyNav.places.map(r => r[0])).size],
       ['Events', sum(d.easyNav.events.filter(r => r[2] !== 'Ended'), 3)]], d.easyNav.history.map(r => Number(r[1]))],
-    ['console', 'Anand Console', yt ? [['Views, 90 days', yt[2]], ['Watch hours', Math.round(yt[3] / 60)]] : [], youtubeData.days.map(r => Number(r[1]))],
     ['feed', 'Easy Feed', [['Media faded', sum(d.easyFeed.months, 2)], ['Ads hidden', sum(d.easyFeed.months, 3)],
       ['Installs', total(d.easyFeed.totals, 'Installs')]], d.easyFeed.months.map(r => Number(r[2]))],
     ['space', 'Easy Space', [['Users', total(d.easySpace.totals, 'Registered users')], ['Tasks', total(d.easySpace.totals, 'Tasks')],
       ['Routines', total(d.easySpace.totals, 'Routines')]], d.easySpace.days.map(r => Number(r[1]))],
+    ['console', 'Anand Console', yt ? [['Views, 90 days', yt[2]], ['Watch hours', Math.round(yt[3] / 60)]] : [], youtubeData.days.map(r => Number(r[1]))],
     ['web', 'Websites', site.sites.length ? [['Views, 90 days', sum(site.sites, 1)], ['Visitors', sum(site.sites, 2)]] : [], site.days.map(r => Number(r[1]))],
     ['github', 'GitHub', [['Contributions, 1 year', sum(gitDays, 1)], ['Public repos', d.github.repos.length]], weeks.slice(-16)]
   ];

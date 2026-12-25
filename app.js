@@ -150,21 +150,22 @@ function easySpace({ totals, days }) {
   chart('people', 'line', days.map(r => [r[0], Number(r[1])]), 'People');
 }
 
-function web({ sites, days, sources, screens, actions } = { sites: [], days: [], sources: [], screens: [], actions: [] }) {
-  const sum = i => sites.reduce((total, r) => total + Number(r[i]), 0);
+const SITES = { nav: 'easynavapp.com', feed: 'feed.easynavapp.com', space: 'space.easynavapp.com' };
+
+// The website part of a product's tab. Rows end with the site they belong to.
+function website(key, { sites = [], days = [], sources = [], screens = [], actions = [] } = {}) {
+  const host = SITES[key];
+  const mine = rows => rows.filter(r => r[2] === host);
   const names = { site_download_clicked: 'App download clicks', site_webapp_opened: 'Web app opens' };
-  if (sites.length) {
-    tiles('web-tiles', [['Views', sum(1)], ['Visitors', sum(2)], ['Visits', sum(3)],
-      ...actions.filter(a => names[a[0]]).map(a => [names[a[0]], a[1]])]);
-    $('web-sites').replaceChildren(table(['Site', 'Views', 'Visitors', 'Visits'],
-      sites.map(r => [r[0], Number(r[1]), Number(r[2]), Number(r[3])])));
-  } else {
-    empty('web-tiles', 'Website numbers are not connected yet.');
-    empty('web-sites');
-  }
-  chart('web-days', 'line', days.map(r => [r[0], Number(r[1])]), 'Views');
-  chart('web-sources', 'bar', sources.filter(r => r[0] !== 'localhost').map(r => [r[0] === '$direct' ? 'Direct' : r[0], Number(r[1])]), 'Views', true);
-  chart('web-screens', 'bar', screens.map(r => [r[0], Number(r[1])]), 'Views', true);
+  const site = sites.find(r => r[0] === host);
+  $(key + '-web').hidden = !site;
+  if (!site) return empty(key + '-web-tiles', 'No visits recorded yet.');
+  tiles(key + '-web-tiles', [['Views', site[1]], ['Visitors', site[2]], ['Visits', site[3]],
+    ...mine(actions).filter(a => names[a[0]]).map(a => [names[a[0]], a[1]])]);
+  chart(key + '-web-days', 'line', mine(days).map(r => [r[0], Number(r[1])]), 'Views');
+  chart(key + '-web-sources', 'bar', mine(sources).filter(r => r[0] !== 'localhost').slice(0, 6)
+    .map(r => [r[0] === '$direct' ? 'Direct' : r[0], Number(r[1])]), 'Views', true);
+  chart(key + '-web-screens', 'bar', mine(screens).map(r => [r[0], Number(r[1])]), 'Views', true);
 }
 
 // A calendar like the GitHub profile: one column per week, darker means more
@@ -220,23 +221,22 @@ function overview(d) {
   const sum = (rows, i) => rows.reduce((total, r) => total + Number(r[i]), 0);
   const total = (totals, name) => totals[name] ? totals[name].value : 0;
   const youtubeData = d.youtube || { summary: [], days: [] };
-  const site = d.web || { sites: [], days: [] };
+  const visits = host => ((d.web || {}).days || []).filter(r => r[2] === host).map(r => Number(r[1]));
   const gitDays = d.github.contributions || [];
   const weeks = [];
   gitDays.forEach((r, i) => { weeks[Math.floor(i / 7)] = (weeks[Math.floor(i / 7)] || 0) + Number(r[1]); });
   const yt = youtubeData.summary[0];
   const cards = [
     ['nav', 'Easy Nav', [['Places', sum(d.easyNav.places, 3)], ['States', new Set(d.easyNav.places.map(r => r[0])).size],
-      ['Events', sum(d.easyNav.events.filter(r => r[2] !== 'Ended'), 3)]], d.easyNav.history.map(r => Number(r[1]))],
+      ['Events', sum(d.easyNav.events.filter(r => r[2] !== 'Ended'), 3)]], (d.easyNav.appDays || []).map(r => Number(r[1])), 'App users by day'],
     ['feed', 'Easy Feed', [['Media faded', sum(d.easyFeed.months, 2)], ['Ads hidden', sum(d.easyFeed.months, 3)],
-      ['Installs', total(d.easyFeed.totals, 'Installs')]], d.easyFeed.months.map(r => Number(r[2]))],
+      ['Installs', total(d.easyFeed.totals, 'Installs')]], visits(SITES.feed), 'Website views by day'],
     ['space', 'Easy Space', [['Users', total(d.easySpace.totals, 'Registered users')], ['Tasks', total(d.easySpace.totals, 'Tasks')],
-      ['Routines', total(d.easySpace.totals, 'Routines')]], d.easySpace.days.map(r => Number(r[1]))],
-    ['console', 'Anand Console', yt ? [['Views, 90 days', yt[2]], ['Watch hours', Math.round(yt[3] / 60)]] : [], youtubeData.days.map(r => Number(r[1]))],
-    ['web', 'Websites', site.sites.length ? [['Views, 90 days', sum(site.sites, 1)], ['Visitors', sum(site.sites, 2)]] : [], site.days.map(r => Number(r[1]))],
-    ['github', 'GitHub', [['Contributions, 1 year', sum(gitDays, 1)], ['Public repos', d.github.repos.length]], weeks.slice(-16)]
+      ['Routines', total(d.easySpace.totals, 'Routines')]], visits(SITES.space), 'Website views by day'],
+    ['console', 'Anand Console', yt ? [['Views, 90 days', yt[2]], ['Watch hours', Math.round(yt[3] / 60)]] : [], youtubeData.days.map(r => Number(r[1])), 'Video views by day'],
+    ['github', 'GitHub', [['Contributions, 1 year', sum(gitDays, 1)], ['Public repos', d.github.repos.length]], weeks.slice(-16), 'Contributions by week']
   ];
-  $('overview').replaceChildren(...cards.map(([key, name, figures, trend]) => {
+  $('overview').replaceChildren(...cards.map(([key, name, figures, trend, caption]) => {
     const card = el('a', undefined, 'card');
     card.href = '#' + key;
     card.dataset.panel = key;
@@ -249,7 +249,8 @@ function overview(d) {
       return figure;
     }));
     if (!figures.length) list.append(el('span', 'No data yet.'));
-    card.append(title, list, spark(trend));
+    const line = spark(trend);
+    card.append(title, list, line, el('small', line.hasChildNodes() ? caption : caption + ': not enough data yet'));
     return card;
   }));
 }
@@ -275,7 +276,8 @@ function render(data) {
   youtube(data.youtube);
   easyFeed(data.easyFeed);
   easySpace(data.easySpace);
-  web(data.web);
+  Object.keys(SITES).forEach(key => website(key, data.web));
+  chart('app-days', 'line', (data.easyNav.appDays || []).map(r => [r[0], Number(r[1])]), 'Users');
   github(data.github);
   overview(data);
 }
